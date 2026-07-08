@@ -1,0 +1,66 @@
+﻿@model CuaHangDienTu.Models.Product
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="border p-3 rounded text-center bg-white d-flex align-items-center justify-content-center" style="min-height: 420px;">
+                <img src="@Url.Content("~/images/" + (string.IsNullOrEmpty(Model.ImageUrl) ? "default.jpg" : Model.ImageUrl))"
+                     class="img-fluid" alt="@Model.ProductName" style="max-height: 380px; object-fit: contain;" />
+            </div>
+        </div>
+
+        <div class="col-md-7 ps-md-5">
+            <h1 class="fw-bold text-dark mb-2" style="font-size: 2rem;">@Model.ProductName</h1>
+            <h3 class="fw-bold mb-4" style="color: #d93939; font-size: 1.6rem;">@Model.Price.ToString("N0") VNĐ</h3>
+
+            <div class="mt-4 specs-table">
+                <table class="table table-borderless mb-0">
+                    <tbody>
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @if (Model.Description.Trim().StartsWith("<table"))
+                            {
+                                <tr><td colspan="2">@Html.Raw(Model.Description)</td></tr>
+                            }
+                            else
+                            {
+                                @foreach (var spec in Model.Description.Split('|'))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(spec))
+                                    {
+                                        var parts = spec.Split(':');
+                                        <tr>
+                                            <td style="width: 30%; color: #007bff;">@(parts.Length >= 2 ? parts[0].Trim() : "")</td>
+                                            <td>@(parts.Length >= 2 ? string.Join(":", parts.Skip(1)).Trim() : spec.Trim())</td>
+                                        </tr>
+                                    }
+                                }
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5">
+                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.ProductId"
+                   class="btn btn-primary px-4 fw-normal"
+                   style="border-radius: 5px; min-width: 150px; height: 44px; display: inline-flex; align-items: center; justify-content: center;">
+                    Thêm vào giỏ
+                </a>
+
+                <a asp-controller="Home" asp-action="Index"
+                   class="btn ms-3 px-4 fw-normal"
+                   style="background-color: #ff6a00; color: white; border-radius: 5px; min-width: 190px; height: 44px; display: inline-flex; align-items: center; justify-content: center;">
+                    Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .specs-table td {
+        padding: 14px 0;
+        border-bottom: 1px solid #eee;
+    }
+</style>

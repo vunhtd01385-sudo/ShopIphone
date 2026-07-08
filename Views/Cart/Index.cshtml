@@ -1,0 +1,78 @@
+﻿@model List<CuaHangDienTu.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 fw-bold">Giỏ hàng của bạn</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-warning shadow-sm border-0 py-3" style="border-radius: 8px;">
+            <i class="bi bi-cart-x me-2"></i> Giỏ hàng hiện đang trống.
+            <a href="/Product" class="fw-bold text-decoration-none ms-2">👉 Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded-3 bg-white p-3 border">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary">
+                    <tr>
+                        <th style="width: 35%;">Sản phẩm</th>
+                        <th style="width: 15%; text-align: center;">Hình ảnh</th>
+                        <th style="width: 15%;">Giá</th>
+                        <th style="width: 10%; text-align: center;">Số lượng</th>
+                        <th style="width: 15%;">Tổng</th>
+                        <th style="width: 10%; text-align: center;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-bold text-dark">@(string.IsNullOrEmpty(item.ProductName) ? "Sản phẩm điện tử" : item.ProductName)</span>
+                            </td>
+                            <td class="text-center">
+                                <img src="~/images/@(string.IsNullOrEmpty(item.ImageUrl) ? "default.jpg" : item.ImageUrl)"
+                                     style="width:60px; height:60px; object-fit: contain;"
+                                     class="border rounded p-1 bg-white"
+                                     alt="Hình ảnh" />
+                            </td>
+                            <td class="fw-semibold text-secondary">
+                                @item.Price.ToString("N0") VNĐ
+                            </td>
+                            <td class="text-center fw-bold">
+                                @item.Quantity
+                            </td>
+                            <td class="text-danger fw-bold">
+                                @((item.Price * item.Quantity).ToString("N0")) VNĐ
+                            </td>
+                            <td class="text-center">
+                                <a asp-controller="Cart"
+                                   asp-action="Remove"
+                                   asp-route-productId="@item.ProductId"
+                                   class="btn btn-danger btn-sm px-3 shadow-sm fw-bold"
+                                   style="border-radius: 6px;"
+                                   onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng không?');">
+                                    Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-4 p-4 bg-light rounded-3 border shadow-sm">
+            <h4 class="fw-bold text-dark mb-3">
+                Tổng cộng: <span class="text-danger">@Model.Sum(x => x.Price * x.Quantity).ToString("N0") VNĐ</span>
+            </h4>
+            <a href="/Order/Checkout" class="btn btn-success btn-lg px-4 fw-bold shadow-sm" style="border-radius: 8px; background-color: #198754;">
+                Tiến hành đặt hàng <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    }
+</div>

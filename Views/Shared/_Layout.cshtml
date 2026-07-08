@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CuaHangDienTu</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CuaHangDienTu.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-2 mb-4" style="background-color: #0071e3;">
+            <div class="container bg-transparent">
+
+                <a class="navbar-brand fw-bold fs-4 d-flex align-items-center text-white me-4" asp-controller="Product" asp-action="Index">
+                    <span class="text-warning text-uppercase">Cửa Hàng</span>&nbsp;Điện Tử
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dmxNavbar" aria-controls="dmxNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="dmxNavbar">
+
+                    <ul class="navbar-nav me-2">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white fw-bold px-3 py-2 rounded-3 bg-white bg-opacity-25"
+                               href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-list me-1"></i> Danh mục
+                            </a>
+                            <ul class="dropdown-menu shadow-lg border-0 mt-2 rounded-3" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=1">📱 iPhone</a></li>
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=2">📱 Samsung</a></li>
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=3">📱 iPad</a></li>
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=4">📱 Oppo</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=5">🔌 Bộ sạc</a></li>
+                                <li><a class="dropdown-item py-2 fw-medium" href="/Product/Index?categoryId=6">🔋 Sạc dự phòng</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <form class="d-flex flex-grow-1 mx-lg-4 my-2 my-lg-0" asp-controller="Product" asp-action="Index" method="get">
+                        <div class="input-group w-100 rounded-pill overflow-hidden bg-white shadow-sm">
+                            <input type="text" name="searchString" class="form-control border-0 ps-4 py-2" placeholder="Bạn muốn tìm sản phẩm nào..." style="outline: none; box-shadow: none;">
+                            <button class="btn btn-white border-0 bg-white px-3 text-muted" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <ul class="navbar-nav ms-auto align-items-center gap-1">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-bold px-3 d-flex align-items-center" href="/Order/Track">
+                                    <i class="bi bi-truck me-2 fs-5"></i> Theo dõi đơn hàng
+                                </a>
+                            </li>
+
+                            <li class="nav-item me-2">
+                                <a class="nav-link text-white fw-bold px-3 d-flex align-items-center" href="/Cart/Index">
+                                    <i class="bi bi-cart3 me-2 fs-5"></i> Giỏ hàng
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white fw-bold bg-white bg-opacity-10 px-3 py-2 rounded-3" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Xin chào, @User.Identity.Name!
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="userMenu">
+                                    <li><a class="dropdown-item py-2" href="/Order/History">📋 Lịch sử mua hàng</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item py-2 text-danger fw-bold" asp-controller="Account" asp-action="Logout">🚪 Đăng xuất</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-bold px-3" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-warning btn-sm px-3 text-dark fw-bold rounded-pill shadow-sm" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5 py-3 bg-light">
+        <div class="container text-center">
+            &copy; 2026 - <span class="fw-bold text-dark">CuaHangDienTu</span> - An toàn & Chất lượng
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

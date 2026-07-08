@@ -1,0 +1,16 @@
+﻿@model CuaHangDienTu.Models.Product
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="border p-5 text-center">Ảnh sản phẩm</div>
+        </div>
+        <div class="col-md-6">
+            <h2>@Model.ProductName</h2>
+            <h3 class="text-danger">@Model.Price.ToString("N0") VNĐ</h3>
+            <p>Mã danh mục: @Model.CategoryID</p>
+            <button class="btn btn-success btn-lg">Thêm vào giỏ hàng</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+</div>
